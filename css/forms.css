@@ -1,0 +1,112 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0a0a12;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 210, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(157, 80, 187, 0.1) 0%, transparent 20%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.formsWrapper {
+    position: relative;
+    width: 380px;
+    padding: 40px;
+    background: rgba(20, 20, 35, 0.8);
+    border-radius: 30px;
+    box-shadow: 
+        20px 20px 60px #05050a, 
+        -5px -5px 20px rgba(255, 255, 255, 0.02),
+        inset 0 0 20px rgba(0, 210, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #00d2ff 0%, #9d50bb 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 5px 15px rgba(0, 210, 255, 0.3));
+}
+
+input {
+    width: 100%;
+    background: #161625;
+    border: none;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    color: #fff;
+    box-shadow: inset 4px 4px 10px #0a0a12, inset -2px -2px 8px rgba(255,255,255,0.02);
+    transition: 0.3s;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: inset 2px 2px 5px #0a0a12, 0 0 10px rgba(0, 210, 255, 0.4);
+    background: #1c1c30;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1e1e35, #141426);
+    color: #00d2ff;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 6px 6px 12px #05050a, -4px -4px 12px rgba(255,255,255,0.03);
+    transition: 0.2s;
+    margin-top: 10px;
+}
+
+button:hover {
+    color: #fff;
+    background: linear-gradient(145deg, #00d2ff, #9d50bb);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+button:active {
+    box-shadow: inset 4px 4px 10px #05050a;
+    transform: translateY(1px);
+}
+
+.toggleForm {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+#showSignup,
+#showLogin {
+    color: #9d50bb;
+    font-weight: bold;
+    cursor: pointer;
+    padding-left: 5px;
+    transition: 0.3s;
+}
+
+#showSignup:hover,
+#showLogin:hover {
+    color: #00d2ff;
+    text-shadow: 0 0 8px rgba(0, 210, 255, 0.8);
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Land - Home</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../images/לוגו 2.png">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+
+<body>
+    <div id="userGreeting" class="userGreetingStyle"></div>
+    <header>
+        <div class="heroSection">
+            <img src="../images/logo.png" id="logo" alt="Logo">
+            <h1 id="title">GAMELAND</h1>
+            <p class="subtitle">PREMIUM ARCADE EXPERIENCE</p>
+        </div>
+    </header>
+    <button id="logoutBtn" class="secondaryButton" onclick="logOut()">↩</button>
+
+    <div id="ourGames">
+        <div class="gameCard locked">
+            <img src="../gif/cars.gif" alt="Cars Game">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+
+        <a href="../html/candyCrush.html" class="activeGame">
+            <video src="../gif/candy crush.mp4" autoplay loop muted playsinline></video>
+            <span class="statusText">PLAY NOW</span>
+        </a>
+
+        <div class="gameCard locked">
+            <img src="../gif/mario and luduig.gif" alt="Mario Game">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+
+        <div class="gameCard locked">
+            <img src="../gif/crazy.gif" alt="Crazy Game">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+
+        <div class="gameCard locked">
+            <img src="../gif/pink.gif" alt="Pink Game">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+
+        <div class="gameCard locked">
+            <img src="../gif/mario.gif" alt="Mario Gif">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+
+        <div class="gameCard locked">
+            <img src="../gif/mickey.gif" alt="Mickey Game">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+
+        <div class="gameCard locked">
+            <img src="../gif/miniunim.gif" alt="Minions Game">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+
+        <div class="gameCard locked">
+            <img src="../gif/PacMan.gif" alt="PacMan Game">
+            <span class="statusText">UNDER DEVELOPMENT</span>
+        </div>
+    </div>
+    <audio id="hoverSound" src="../sounds/hover.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="../sounds/click.mp3" preload="auto"></audio>
+    <script src="../js/storage.js"></script>
+    <script src="../js/home.js"></script>
+</body>
+
+</html>

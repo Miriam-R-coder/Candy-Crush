@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Poppins:wght@300;600&display=swap');
+
+:root {
+    --primary: #00d4ff;
+    --accent: #ff007a;
+    --bg-dark: #050505;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: 
+        radial-gradient(circle at 50% -20%, #1a1a2e 0%, transparent 50%),
+        radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 0, 122, 0.1) 0%, transparent 40%);
+}
+
+header { padding: 60px 0 40px; text-align: center; }
+
+@keyframes float {
+    0% { transform: translateY(0px) rotateY(0deg); }
+    50% { transform: translateY(-8px) rotateY(0deg); }
+    100% { transform: translateY(0px) rotateY(0deg); }
+}
+
+@keyframes glowPulse {
+    0% { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+    50% { filter: drop-shadow(0 0 25px rgba(0, 212, 255, 0.9)); }
+    100% { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5)); }
+}
+
+#logo {
+    width: 120px; 
+    height: auto; 
+    display: block;
+    margin: 0 auto 15px;
+
+    animation: 
+        float 4s ease-in-out infinite alternate, 
+        glowPulse 3s ease-in-out infinite alternate;
+    
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#logo:hover {
+    transform: rotateY(180deg) scale(1.1);
+    animation: glowPulse 3s ease-in-out infinite alternate; 
+}
+
+#title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 12px;
+    background: linear-gradient(to bottom, #fff 30%, var(--primary) 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.4));
+    margin: 0;
+}
+
+#ourGames {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 25px;
+    width: 90%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+.activeGame {
+    grid-column: span 2;
+    grid-row: span 2;
+    border: 2px solid var(--primary);
+    cursor: pointer;
+}
+
+.gameCard {
+    grid-column: span 1;
+    grid-row: span 1;
+    cursor: not-allowed;
+}
+
+.gameCard, .activeGame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(25, 25, 35, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gameCard:hover, .activeGame:hover {
+    transform: scale(1.03) translateY(-5px);
+}
+
+.gameCard img, .activeGame img, .activeGame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gameCard.locked img {
+    filter: grayscale(0.3) brightness(0.5);
+    opacity: 0.8;
+}
+
+.gameCard.locked::before {
+    content: 'UNDER DEVELOPMENT';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 15px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    color: white;
+    z-index: 5;
+    white-space: nowrap;
+}
+
+.activeGame::after {
+    content: 'PLAY NOW';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 0;
+    background: linear-gradient(transparent, var(--primary));
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: white;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.activeGame:hover::after {
+    font-size: 1.5rem;
+    letter-spacing: 6px;
+    background: linear-gradient(transparent, var(--accent));
+    padding-bottom: 30px;
+}
+
+#logoutBtn {
+    position: fixed; 
+    top: 25px;
+    left: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px; 
+    background: linear-gradient(135deg, #25178e, #c123ae, #00cec9);
+    color: white;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 9999;
+}
+
+#logoutBtn:hover {
+    transform: translateY(-5px) scale(1.1); 
+    box-shadow: 0 15px 35px rgba(108, 92, 231, 0.7);
+    background: linear-gradient(135deg, #00cec9, #6c5ce7, #e143c2); 
+}
+
+#logoutBtn:active {
+    transform: scale(0.9);
+}
+
+#logoutBtn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 18px;
+    background: inherit;
+    filter: blur(15px);
+    opacity: 0.4;
+    z-index: -1;
+}

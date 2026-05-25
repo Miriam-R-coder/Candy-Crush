@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candy Crush</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../images/4.png">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/candyCrush.css">
+</head>
+
+<body>
+    <div id="userGreeting" class="userGreetingStyle"></div>
+    <div id="gameBoard"></div>
+    <div id="timerContainer">
+        <svg width="130" height="130">
+            <circle class="progress" cx="65" cy="65" r="58"></circle>
+        </svg>
+        <div id="timeLeft">30</div>
+    </div>
+    <button id="helpBtn" class="bubbleBtn helpButton">?</button>
+
+    <div id="instructionsModal" class="modal">
+        <div class="modalContent">
+            <span class="closeBtn">&times;</span>
+            <h2 class="modalTitle">How to Play?</h2>
+            <ul class="instructionsList">
+                <li>Swap adjacent candies to match 3 or more of the same color.</li>
+                <li>Match items to score points before the time runs out.</li>
+                <li>Create longer chains to earn special boosters and extra points!</li>
+            </ul>
+            <button class="gotItBtn" id="closeModalBtn">Got it!</button>
+        </div>
+    </div>
+    <div id="endGameScreen">
+        <div class="endGameContainer">
+            <div class="endGameImage">
+                <img src="../images/לוגו 2.png" alt="Logo">
+            </div>
+            <h1 class="endGameTitle">GAME OVER</h1>
+            <div id="leaderboard">
+                <h3 id="currUserScore"></h3>
+                <h3>Top Scores</h3>
+                <div id="leaderboardList"></div>
+            </div>
+            <div class="buttonContainer endGameButtons" id="endButtons">
+                <button class="bubbleBtn" onclick="location.reload()">
+                    <span class="icon">↻</span>
+                </button>
+
+                <button class="bubbleBtn homeLink">
+                    <a href="../html/home.html">
+                        <span class="icon homeWhite">🏠</span>
+                    </a>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="buttonContainer">
+        <button class="bubbleBtn" onclick="location.reload()">
+            <span class="icon">↻</span>
+        </button>
+
+        <button class="bubbleBtn homeLink">
+            <a href="../html/home.html">
+                <span class="icon homeWhite">🏠</span>
+            </a>
+        </button>
+    </div>
+    <div class="score">
+        <span id="scoreTitle">SCORE: </span>
+        <span id="scoreVal">0</span>
+    </div>
+
+    <div id="highScoreContainer" class="score">
+        <span id="scoreTitle">BEST: </span>
+        <span id="maxScoreVal">0</span>
+    </div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/home.js"></script>
+    <script src="../js/candyCrushLogic.js"></script>
+</body>
+
+</html>
